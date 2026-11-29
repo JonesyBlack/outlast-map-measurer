@@ -69,7 +69,7 @@ func AppendPosition(curPos location, delta mouseChange) {
 func calculateNewLocation(startingLocation location, mChanges []mouseChange) location {
 	currentPosition := startingLocation
 	for i := 0; i < len(mChanges); i++ {
-		AppendPosition(startingLocation, mChanges[i])
+		AppendPosition(currentPosition, mChanges[i])
 	}
 	return currentPosition.sub(startingLocation)
 }
