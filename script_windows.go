@@ -176,9 +176,9 @@ func main() {
 	riList[0].Flags = 0        // adds game pad
 	riList[0].Target = 0
 
-	riList[1].UsagePage = 0x01       // HID_USAGE_PAGE_GENERIC
-	riList[1].Usage = 0x02           // HID_USAGE_GENERIC_MOUSE
-	riList[1].Flags = RIDEV_NOLEGACY // adds mouse and also ignores legacy mouse messages
+	riList[1].UsagePage = 0x01 // HID_USAGE_PAGE_GENERIC
+	riList[1].Usage = 0x02     // HID_USAGE_GENERIC_MOUSE
+	//	riList[1].Flags = RIDEV_NOLEGACY // adds mouse and also ignores legacy mouse messages
 	riList[1].Target = 0
 
 	if RegisterRawInputDevices(riList[0], riList[1]) {
