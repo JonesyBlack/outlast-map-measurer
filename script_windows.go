@@ -11,7 +11,7 @@ import (
 )
 
 type mouseChange struct {
-	x        int32
+	x        int32 // thought about maybe making these smaller, but that's extra computation so i don't even know if it'd be faster.
 	y        int32
 	relative bool
 }
@@ -44,7 +44,7 @@ func appendMouseChange(mchanges []mouseChange, mchange mouseChange) {
 	}
 }
 
-func AppendPosition(curPos location, delta mouseChange) {
+func AppendPosition(curPos *location, delta mouseChange) {
 	if delta.relative == false {
 		curPos.x = delta.x
 		curPos.y = delta.y
@@ -69,7 +69,7 @@ func AppendPosition(curPos location, delta mouseChange) {
 func calculateNewLocation(startingLocation location, mChanges []mouseChange) location {
 	currentPosition := startingLocation
 	for i := 0; i < len(mChanges); i++ {
-		AppendPosition(currentPosition, mChanges[i])
+		AppendPosition(&currentPosition, mChanges[i])
 	}
 	return currentPosition.sub(startingLocation)
 }
