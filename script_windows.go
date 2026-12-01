@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strconv"
 	"syscall"
+	"time"
 
 	. "github.com/gonutz/w32/v2"
 	"github.com/tawesoft/golib/v2/dialog"
@@ -65,7 +66,7 @@ func AppendPosition(curPos *location, delta mouseChange) {
 // func CalculateSens(mChanges []mouseChange) location {
 
 // }
-
+// TODO: It seems the program can last a lot longer now, but it's still not enough.
 func calculateNewLocation(startingLocation location, mChanges []mouseChange) location {
 	currentPosition := startingLocation
 	for i := 0; i < len(mChanges); i++ {
@@ -95,6 +96,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 	case WM_DESTROY:
 		PostQuitMessage(0)
 	case WM_INPUT: // "IF IT TAKES TOO LONG TO CALL DEF, IT WILL STOP SENDING ME INPUT"
+		start := time.Now()
 		in, ok := GetRawInputData(HRAWINPUT(lParam), RID_INPUT)
 		if !ok {
 			return LRESULT(DefWindowProc(hwnd, msg, uintptr(wParam), uintptr(lParam)))
@@ -113,7 +115,10 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 			// I'm thinking if I can even do this asynchronously, since it's all going to access the same mouseChanges variable.
 			// even if I can, should I? Do I care about the order of the mouseChanges? I don't think I do to be honest.
 			// go calculateNewLocation(startingLocation, mouseChanges)
-			SetWindowText(textHwnd, str)
+			end := time.Now()
+			thyme := end.Sub(start)
+			str2 := "time: " + thyme.String()
+			SetWindowText(textHwnd, str2)
 			// MessageBox(HWND(uintptr(0)), str, "Info", MB_ICONINFORMATION|MB_OK)
 
 			if (mouse.ButtonFlags() & RI_MOUSE_LEFT_BUTTON_DOWN) != 0 {
