@@ -51,8 +51,9 @@ func appendMouseChange(mchangesptrptr **[]mouseChange, mchange mouseChange) {
 
 func AppendPosition(curPos *location, delta mouseChange) {
 	if delta.relative == false {
-		curPos.x = delta.x
-		curPos.y = delta.y
+		// curPos.x = delta.x
+		// curPos.y = delta.y
+		// this kinda breaks everything rn I think, I don't even have the absolute starting position, maybe i should?
 	} else { // move mode is relative
 		curPos.x += delta.x
 		curPos.y += delta.y
