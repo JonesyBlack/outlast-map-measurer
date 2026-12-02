@@ -186,9 +186,9 @@ func main() {
 	szTitleName, _ := syscall.UTF16PtrFromString("TrialsMeasurer") // Shouldn't need this once I make it headless, but I just wanna get a window for now because more guides.
 
 	var riList [2]RAWINPUTDEVICE
-	riList[0].UsagePage = 0x05        // HID_USAGE_GAME_CONTROLS
-	riList[0].Usage = 20              // HID_USAGE_Point of View
-	riList[0].Flags = RIDEV_INPUTSINK // adds game pad
+	riList[0].UsagePage = 0x05 // HID_USAGE_GAME_CONTROLS
+	riList[0].Usage = 20       // HID_USAGE_Point of View
+	riList[0].Flags = 0        // adds game pad
 	riList[0].Target = 0
 
 	riList[1].UsagePage = 0x01        // HID_USAGE_PAGE_GENERIC
@@ -198,6 +198,7 @@ func main() {
 
 	if RegisterRawInputDevices(riList[0], riList[1]) {
 		//registration failed. Call GetLastError for the cause of the error
+		// GetLastError()
 	}
 
 	var wc = WNDCLASSEX{
