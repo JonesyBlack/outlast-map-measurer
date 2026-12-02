@@ -82,6 +82,7 @@ func calculateNewLocation(startingLocation location, mChanges []mouseChange) loc
 var startingLocation = location{0, 0}
 var currentPosition = startingLocation
 var mouseChanges = []mouseChange{}
+var mouseChangesptr = &mouseChanges
 var textHwnd HWND
 
 func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
@@ -115,7 +116,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 				moveMode = "rel"
 			}
 			str := "mouse: move " + moveMode + "dx=" + strconv.Itoa(int(mouse.LastX)) + " dy=" + strconv.Itoa(int(mouse.LastY))
-			go appendMouseChange(&mouseChanges, mouseChange{x: mouse.LastX, y: mouse.LastY, relative: moveMode == "abs"})
+			go appendMouseChange(&mouseChangesptr, mouseChange{x: mouse.LastX, y: mouse.LastY, relative: moveMode == "abs"})
 			// I'm thinking if I can even do this asynchronously, since it's all going to access the same mouseChanges variable.
 			// even if I can, should I? Do I care about the order of the mouseChanges? I don't think I do to be honest.
 			// go calculateNewLocation(startingLocation, mouseChanges)
@@ -124,7 +125,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 			thyme := end.Sub(start)
 			str2 := "time: " + thyme.String()
 			print(str2)
-			str3 := "mouseChanges Length = " + strconv.Itoa(len(mouseChanges))
+			str3 := "mouseChanges Length = " + strconv.Itoa(len(*mouseChangesptr))
 			print(str3)
 			SetWindowText(textHwnd, str3)
 			// MessageBox(HWND(uintptr(0)), str, "Info", MB_ICONINFORMATION|MB_OK)
