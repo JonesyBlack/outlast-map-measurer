@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"syscall"
 	"time"
+	"fmt"
 
 	. "github.com/gonutz/w32/v2"
 	"github.com/tawesoft/golib/v2/dialog"
@@ -39,7 +40,7 @@ func appendMouseChange(mchangesptr *[]mouseChange, mchange mouseChange) {
 	mchanges := *mchangesptr
 	if len(mchanges) < 300 {
 		mchanges = append(mchanges, mchange)
-		print("appending to mouse changes, inside the len(mchanges) < 300 thing") // putting this here breaks the whole thing for some reason???
+		fmt.Println("appending to mouse changes, inside the len(mchanges) < 300 thing") // putting this here breaks the whole thing for some reason???
 	} else {
 		mchanges = append(mchanges, mchange)
 		currentPosition = calculateNewLocation(currentPosition, mchanges)
