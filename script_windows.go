@@ -36,8 +36,8 @@ func IgnoreError(ret *uint16, err error) *uint16 {
 func Message(str string) {
 	MessageBox(HWND(uintptr(0)), str, "Info", MB_ICONINFORMATION|MB_OK)
 }
-func appendMouseChange(mchangesptr *[]mouseChange, mchange mouseChange) {
-	mchanges := *mchangesptr
+func appendMouseChange(mchangesptrptr **[]mouseChange, mchange mouseChange) {
+	mchanges := **mchangesptrptr
 	if len(mchanges) < 300 {
 		mchanges = append(mchanges, mchange)
 		fmt.Println(len(mchanges)) // putting this here breaks the whole thing for some reason???
@@ -46,7 +46,7 @@ func appendMouseChange(mchangesptr *[]mouseChange, mchange mouseChange) {
 		currentPosition = calculateNewLocation(currentPosition, mchanges)
 		mchanges = slices.Delete(mchanges, 0, len(mchanges))
 	}
-	mchangesptr = &mchanges
+	*mchangesptrptr = &mchanges
 }
 
 func AppendPosition(curPos *location, delta mouseChange) {
