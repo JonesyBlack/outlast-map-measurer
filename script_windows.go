@@ -44,6 +44,7 @@ func appendMouseChange(mchangesptr *[]mouseChange, mchange mouseChange) {
 		currentPosition = calculateNewLocation(currentPosition, mchanges)
 		mchanges = slices.Delete(mchanges, 0, len(mchanges))
 	}
+	mchangesptr = &mchanges
 }
 
 func AppendPosition(curPos *location, delta mouseChange) {
@@ -122,7 +123,8 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 			str2 := "time: " + thyme.String()
 			print(str2)
 			str3 := "mouseChanges Length = " + strconv.Itoa(len(mouseChanges))
-			SetWindowText(textHwnd, str3)
+			print(str3)
+			SetWindowText(textHwnd, str2)
 			// MessageBox(HWND(uintptr(0)), str, "Info", MB_ICONINFORMATION|MB_OK)
 
 			if (mouse.ButtonFlags() & RI_MOUSE_LEFT_BUTTON_DOWN) != 0 {
