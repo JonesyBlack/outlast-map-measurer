@@ -119,7 +119,9 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 			end := time.Now()
 			thyme := end.Sub(start)
 			str2 := "time: " + thyme.String()
-			SetWindowText(textHwnd, str2)
+			print(str2)
+			str3 := "mouseChanges Length = " + strconv.Itoa(len(mouseChanges))
+			SetWindowText(textHwnd, str3)
 			// MessageBox(HWND(uintptr(0)), str, "Info", MB_ICONINFORMATION|MB_OK)
 
 			if (mouse.ButtonFlags() & RI_MOUSE_LEFT_BUTTON_DOWN) != 0 {
