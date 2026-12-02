@@ -39,6 +39,7 @@ func appendMouseChange(mchangesptr *[]mouseChange, mchange mouseChange) {
 	mchanges := *mchangesptr
 	if len(mchanges) < 300 {
 		mchanges = append(mchanges, mchange)
+		print("appending to mouse changes, inside the len(mchanges) < 300 thing")
 	} else {
 		mchanges = append(mchanges, mchange)
 		currentPosition = calculateNewLocation(currentPosition, mchanges)
