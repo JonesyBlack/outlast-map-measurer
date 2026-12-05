@@ -141,8 +141,8 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 				go Message("Right down")
 				currentPosition = calculateNewLocation(currentPosition, mouseChanges)
 				positionChange := startingLocation.sub(currentPosition)
-				str := "total position change: " + strconv.Itoa(int(positionChange.x))
-				Message(str)
+				str4 := "total position change: " + strconv.Itoa(int(positionChange.x))
+				Message(str4)
 				DestroyWindow(hwnd)
 				// TODO: MAKE THE THING ACTUALLY BE WHEN YOU PRESS Z AND NOT RIGHT CLICK, ALSO, FIX THE THING TO NOT USE THE DIALOG IMPORT NOW
 			}
