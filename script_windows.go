@@ -141,7 +141,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 				go Message("Right down")
 				currentPosition = calculateNewLocation(currentPosition, mouseChanges)
 				positionChange := startingLocation.sub(currentPosition)
-				str := strconv.Itoa(int(positionChange.x))
+				str := "total position change: " + strconv.Itoa(int(positionChange.x))
 				Message(str)
 				DestroyWindow(hwnd)
 				// TODO: MAKE THE THING ACTUALLY BE WHEN YOU PRESS Z AND NOT RIGHT CLICK, ALSO, FIX THE THING TO NOT USE THE DIALOG IMPORT NOW
@@ -226,7 +226,7 @@ func main() {
 
 	riList[1].UsagePage = 0x01        // HID_USAGE_PAGE_GENERIC
 	riList[1].Usage = 0x02            // HID_USAGE_GENERIC_MOUSE
-	riList[1].Flags = RIDEV_INPUTSINK // lets it read in the background?
+	riList[1].Flags = RIDEV_INPUTSINK // lets it read in the background!
 	riList[1].Target = hwnd
 
 	if RegisterRawInputDevices(riList[0], riList[1]) {
