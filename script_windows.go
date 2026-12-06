@@ -40,7 +40,7 @@ func appendMouseChange(mchangesptrptr **[]mouseChange, mchange mouseChange) {
 	mchanges := **mchangesptrptr
 	if len(mchanges) < 300 {
 		mchanges = append(mchanges, mchange)
-		fmt.Println(len(mchanges)) // putting this here breaks the whole thing for some reason???
+		// fmt.Println(len(mchanges)) // putting this here breaks the whole thing for some reason???
 	} else {
 		mchanges = append(mchanges, mchange)
 		currentPosition = calculateNewLocation(currentPosition, mchanges)
@@ -55,10 +55,10 @@ func AppendPosition(curPos *location, delta mouseChange) {
 		// curPos.y = delta.y
 		// this kinda breaks everything rn I think, I don't even have the absolute starting position, maybe i should?
 	} else { // move mode is relative
-		print("before: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
+		fmt.Println("before: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 		curPos.x += delta.x
 		curPos.y += delta.y
-		print("after: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
+		fmt.Println("after: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 	}
 }
 
