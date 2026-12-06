@@ -53,7 +53,7 @@ func AppendPosition(curPos *location, delta mouseChange) {
 	if delta.relative == false {
 		// curPos.x = delta.x
 		// curPos.y = delta.y
-		// this kinda breaks everything rn I think, I don't even have the absolute starting position, maybe i should?
+		// TODO: this kinda breaks everything rn I think, I don't even have the absolute starting position, maybe i should get it?
 	} else { // move mode is relative
 		fmt.Println("before: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 		curPos.x += delta.x
@@ -141,6 +141,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 			if (mouse.ButtonFlags() & RI_MOUSE_RIGHT_BUTTON_DOWN) != 0 {
 				go Message("Right down")
 				currentPosition = calculateNewLocation(currentPosition, mouseChanges)
+				fmt.Println("Final position: " + strconv.Itoa(int(currentPosition.x)) + " " + strconv.Itoa(int(currentPosition.x)))
 				positionChange := startingLocation.sub(currentPosition)
 				str4 := "total position change: " + strconv.Itoa(int(positionChange.x))
 				Message(str4)
