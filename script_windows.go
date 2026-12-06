@@ -55,8 +55,10 @@ func AppendPosition(curPos *location, delta mouseChange) {
 		// curPos.y = delta.y
 		// this kinda breaks everything rn I think, I don't even have the absolute starting position, maybe i should?
 	} else { // move mode is relative
+		print("before: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 		curPos.x += delta.x
 		curPos.y += delta.y
+		print("after: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 	}
 }
 
@@ -71,7 +73,6 @@ func AppendPosition(curPos *location, delta mouseChange) {
 // func CalculateSens(mChanges []mouseChange) location {
 
 // }
-// TODO: It seems the program can last a lot longer now, but it's still not enough.
 func calculateNewLocation(startingLocation location, mChanges []mouseChange) location {
 	currentPosition := startingLocation
 	for i := 0; i < len(mChanges); i++ {
