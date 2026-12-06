@@ -118,7 +118,7 @@ func WndProc(hwnd HWND, msg uint32, wParam WPARAM, lParam LPARAM) LRESULT {
 				moveMode = "rel"
 			}
 			str := "mouse: move " + moveMode + "dx=" + strconv.Itoa(int(mouse.LastX)) + " dy=" + strconv.Itoa(int(mouse.LastY))
-			go appendMouseChange(&mouseChangesptr, mouseChange{x: mouse.LastX, y: mouse.LastY, relative: moveMode == "abs"})
+			go appendMouseChange(&mouseChangesptr, mouseChange{x: mouse.LastX, y: mouse.LastY, relative: moveMode == "rel"})
 			// I'm thinking if I can even do this asynchronously, since it's all going to access the same mouseChanges variable.
 			// even if I can, should I? Do I care about the order of the mouseChanges? I don't think I do to be honest.
 			// go calculateNewLocation(startingLocation, mouseChanges)
