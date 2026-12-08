@@ -40,11 +40,12 @@ func appendMouseChange(mchangesptrptr **[]mouseChange, mchange mouseChange) {
 	mchanges := **mchangesptrptr
 	if len(mchanges) < 300 {
 		mchanges = append(mchanges, mchange)
-		// fmt.Println(len(mchanges)) // putting this here breaks the whole thing for some reason???
+		// fmt.Println(len(mchanges))
 	} else {
 		mchanges = append(mchanges, mchange)
-		currentPosition = calculateNewLocation(currentPosition, mchanges)
+		currentPosition = calculateNewLocation(currentPosition, mchanges) // I think this maybe maybe not changing the currentPosition?? ? maybe?
 		mchanges = slices.Delete(mchanges, 0, len(mchanges))
+		fmt.Println("inside: " + strconv.Itoa(int(currentPosition.x)) + " " + strconv.Itoa(int(currentPosition.y)))
 	}
 	*mchangesptrptr = &mchanges
 }
@@ -58,7 +59,6 @@ func AppendPosition(curPos *location, delta mouseChange) {
 		fmt.Println("before: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 		curPos.x += delta.x
 		curPos.y += delta.y
-		fmt.Println("after: " + strconv.Itoa(int(curPos.x)) + " " + strconv.Itoa(int(curPos.y)))
 	}
 }
 
@@ -74,11 +74,11 @@ func AppendPosition(curPos *location, delta mouseChange) {
 
 // }
 func calculateNewLocation(startingLocation location, mChanges []mouseChange) location {
-	currentPosition := startingLocation
+	curPosition := startingLocation
 	for i := 0; i < len(mChanges); i++ {
-		AppendPosition(&currentPosition, mChanges[i])
+		AppendPosition(&curPosition, mChanges[i])
 	}
-	return currentPosition.sub(startingLocation)
+	return curPosition.sub(startingLocation)
 }
 
 var startingLocation = location{0, 0}
